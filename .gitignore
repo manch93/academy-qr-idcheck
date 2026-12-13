@@ -1,0 +1,15 @@
+app/config.local.php
+.env*
+*.accdb
+*.mdb
+*.sqlite*
+*.sql
+*.xlsx
+*.csv
+!demo/verification-sample.csv
+*.zip
+storage/*
+!storage/.htaccess
+!storage/photos/
+storage/photos/*
+!storage/photos/.keep

@@ -1,0 +1,8 @@
+DirectoryIndex index.php
+RewriteEngine On
+RewriteRule ^(?:app|storage|demo|tools)(?:/|$) - [F,L,NC]
+RewriteRule (^|/)\. - [F,L]
+RewriteRule ^idcheckadm/?$ idchekadm/index.php [L]
+RewriteRule ^idcheck/([0-9]{9})/photo/?$ index.php?card=$1&format=photo [L]
+RewriteRule ^idcheck/([0-9]{9})/?$ index.php?card=$1 [L]
+RewriteRule ^api/cards/([0-9]{9})/?$ index.php?card=$1&format=json [L]
