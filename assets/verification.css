@@ -11,26 +11,122 @@ body {
     font: 16px/1.55 "Segoe UI", Arial, sans-serif;
 }
 main {
-    width: min(100%, 440px);
-    padding: clamp(20px, 6vw, 32px);
+    width: min(100%, 500px);
+    overflow: hidden;
     border: 1px solid #e6e1d8;
-    border-radius: 23px;
+    border-radius: 22px;
     background: #fff;
-    text-align: center;
-    box-shadow: 0 12px 36px #3e33200b;
+    box-shadow: 0 16px 44px #3e332017;
+}
+.card-header {
+    padding: 14px 20px;
+    background: #000;
 }
 .academy-brand {
-    position: relative;
-    overflow: hidden;
-    width: min(100%, 254px);
-    aspect-ratio: 313 / 185;
-    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    gap: clamp(10px, 3.6vw, 14px);
+    width: min(100%, 268px);
+    margin: 0 auto;
 }
-.academy-brand img { position: absolute; top: -102.7027%; left: -25.5591%; width: 175.3994%; height: auto; }
-.portrait { display: block; width: min(100%, 192px); height: auto; margin: 0 auto 20px; border-radius: 12px; }
-.status { margin: 0; padding: 12px 14px; border-radius: 11px; background: #f0efea; color: #544d41; font-weight: 650; }
-.verified { background: #edf7ef; color: #215d39; }
-.invalid { background: #fbeeee; color: #9c3532; }
-.unavailable { background: #fbf1df; color: #73511b; }
-.note { color: #525a51; font-size: 14px; }
+.academy-mark {
+    position: relative;
+    flex: 0 0 35%;
+    aspect-ratio: 342 / 369;
+}
+.academy-brand img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.academy-mark-pieces { display: none; }
+.academy-name {
+    flex: 1;
+    min-width: 0;
+}
+.card-content {
+    display: grid;
+    gap: 20px;
+    padding: clamp(16px, 5vw, 26px);
+}
+.portrait {
+    display: block;
+    justify-self: center;
+    width: min(100%, 224px);
+    height: auto;
+    border: 1px solid #e6e1d8;
+    border-radius: 12px;
+    background: #f5f3ee;
+}
+.status {
+    --icon-background: #e4e0d6;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    padding: 13px 14px;
+    border-radius: 12px;
+    background: #f0efea;
+    color: #544d41;
+    font-size: clamp(.96rem, 3.9vw, 1.08rem);
+    font-weight: 700;
+    line-height: 1.4;
+}
+.verified { --icon-background: #d9eedf; background: #edf7ef; color: #215d39; }
+.invalid { --icon-background: #f3d8d7; background: #fbeeee; color: #922e2b; }
+.unavailable { --icon-background: #f2e2bf; background: #fbf1df; color: #73511b; }
+.status-icon {
+    display: grid;
+    flex: 0 0 34px;
+    height: 34px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--icon-background);
+    font: 700 1.3rem/1 "Segoe UI Symbol", "Segoe UI", sans-serif;
+}
+.note {
+    margin: 0;
+    color: #525a51;
+    font-size: 14px;
+    text-align: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .academy-mark { --mark-settle: 1.13s; }
+    .academy-mark > img { animation: show-complete-mark var(--mark-settle) step-end both; }
+    .academy-mark-pieces {
+        display: block;
+        position: absolute;
+        inset: 0;
+        animation: hide-mark-pieces var(--mark-settle) step-end both;
+    }
+    .academy-mark-pieces > span {
+        position: absolute;
+        inset: 0;
+        background: url('academy-mark-white.svg') center / contain no-repeat;
+        animation: assemble-mark 820ms cubic-bezier(.2, .8, .25, 1) var(--piece-delay) both;
+    }
+}
+/* These cuts follow the overlaps of the original emblem. */
+.academy-mark-ring {
+    --piece-offset: translate(-14px, -8px);
+    --piece-delay: 0ms;
+    clip-path: polygon(0 0, 76.7% 0, 41.2% 66.5%, 0 71.1%);
+}
+.academy-mark-stem {
+    --piece-offset: translate(12px, 13px);
+    --piece-delay: 100ms;
+    clip-path: polygon(76.5% 0, 100% 0, 100% 100%, 0 100%, 0 84.7%, 98.5% 73.8%, 98.5% 59.9%, 41.1% 66.4%);
+}
+.academy-mark-bar {
+    --piece-offset: translate(-17px, 12px);
+    --piece-delay: 195ms;
+    clip-path: polygon(0 71%, 100% 59.6%, 100% 73.9%, 0 85%);
+}
+@keyframes assemble-mark {
+    from { opacity: 0; transform: var(--piece-offset) scale(.97); }
+    35% { opacity: 1; }
+    to { opacity: 1; transform: translate(0, 0); }
+}
+@keyframes show-complete-mark { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hide-mark-pieces { from { visibility: visible; } to { visibility: hidden; } }
 :focus-visible { outline: 2px solid #215d39; outline-offset: 3px; }
